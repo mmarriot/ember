@@ -209,6 +209,10 @@ with a message while an old one is set without its new name. `deploy.sh` links `
   has the truth graph, the simulated energy of each particle in each hit, and the reco ↔ truth matches: read from
   the file's own association maps when it has them, else made by the associators (`--no-truth-associators` leaves
   them out).
+- **CMSSW_20_1_0_pre6 is the release to use.** Every CMSSW branch comes in one branch for it,
+  `mmarriot:nanoaod-reco-tables-all-pre6`, which also holds the truth pull requests merged after pre6
+  (cms-sw/cmssw#52451 and #52502). The header of `ember_cfg.py` names it. `truthgraph-nano-tables` alone now needs a
+  release newer than pre6.
 - **`ember FILE.root` writes `NAME.ember` here**, to drop on the viewer at https://marriot-evd.web.cern.ch (nothing is
   uploaded). It publishes to a site only when one is set (`--site` or `EMBER_SITE_DIR`).
 - **Standard NanoAOD and NANO:@HGCAL open directly**, and `--profile auto` (now the default) picks the profile that

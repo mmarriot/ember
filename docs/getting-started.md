@@ -23,7 +23,7 @@ simulated event.
 
 - **A CMSSW release for Phase 2 or Run 3, and `cmsenv` in it**, for a reconstruction file or a MiniAOD. `ember`
   writes its cmsRun configuration from the modules that this release has. Use the release that made your file, or a
-  newer one of the same cycle. `ember` was tested with the integration build CMSSW_20_1_X_2026-11-17-2300. In an
+  newer one of the same cycle. `ember` was tested with CMSSW_20_1_0_pre6. In an
   older release, the tables whose modules it lacks are left out, and the configuration says which.
 - **Python 3.9 or later with numpy and uproot.** `cmsenv` gives you all three. A NanoAOD file needs nothing else.
 - **A CERN account**, to open the viewer at https://marriot-evd.web.cern.ch (it is behind the CERN single sign-on).

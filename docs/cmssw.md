@@ -14,7 +14,7 @@ add generic table producers for what the release cannot write: the hits of each 
 ([below](#the-cmssw-branches)). `ember` uses them when your release has them.
 
 The code is `embertools/cmsrun/` (the configuration, one module per producer family) and `embertools/export.py` (the settings and the job). This
-page describes them as tested with the integration build CMSSW_20_1_X_2026-11-17-2300.
+page describes them as tested with CMSSW_20_1_0_pre6.
 
 ## How `ember` writes the configuration
 
@@ -45,7 +45,8 @@ events and the settings written in it. `cmsRun FILE.py` runs it again in the sam
 #   - the hits of clusters: this release has no CaloClusterHitsTableProducer, PFClusterHitsTableProducer,
 #     SuperClusterHitsTableProducer (add them with git cms-merge-topic mmarriot:nanoaod-cluster-hits)
 #   - this release has no TruthGraphFlatTableProducer, TruthGraphHitFlatTableProducer (add them with git
-#     cms-merge-topic mmarriot:truthgraph-nano-tables)
+#     cms-merge-topic mmarriot:truthgraph-nano-tables in a release newer than CMSSW_20_1_0_pre6, or every table
+#     at once with git cms-merge-topic mmarriot:nanoaod-reco-tables-all-pre6)
 import FWCore.ParameterSet.Config as cms
 
 ...
@@ -202,13 +203,13 @@ Without pile-up, a job of 10 events takes 29 s with truth and 28 s without.
 ## The CMSSW branches
 
 All are generic NanoAOD table producers, useful for truth-graph studies, validation and ML training without Ember.
-Add them to a CMSSW_20_1_X area with `git cms-merge-topic` ([How-to](how-to.md#get-every-table-the-cmssw-branches)).
+Add them to a CMSSW_20_1_0_pre6 area with `git cms-merge-topic` ([How-to](how-to.md#get-every-table-the-cmssw-branches)).
 
 | branch | what it adds | state |
 |---|---|---|
-| `mmarriot:nanoaod-cluster-hits` | PhysicsTools/NanoAOD: `CaloClusterHitsTableProducer`, `PFClusterHitsTableProducer`, `SuperClusterHitsTableProducer`. For any `reco::CaloCluster`, `reco::PFCluster` or `reco::SuperCluster` collection, a hit count on the cluster table, and a table of `detId` and `fraction` (from `hitsAndFractions()`). At 200 pile-up, the layer-cluster hits take 0.006 s per event. | pushed; the pull request to CMSSW is not open yet |
-| `mmarriot:truthgraph-nano-tables` | PhysicsTools/TruthInfo and SimGeneral/TruthGraphAssociatorProducers: the truth graph tables above (`TruthGraphFlatTableProducer`, `TruthGraphHitFlatTableProducer`, `truthGraphNanoTables_cff`) | pushed; it builds on [cms-sw/cmssw#52451](https://github.com/cms-sw/cmssw/pull/52451) and contains its commits. Its pull request follows when #52451 is merged. |
-| `mmarriot:nanoaod-calo-rechits` | every ECAL (EB, EE, ES) and HCAL (HBHE, HF, HO) rechit with the position of its cell: `RecHitEB`, ..., `RecHitHO` (`detId energy time x y z`; EE and ES not in Phase 2, where those collections are empty). They replace the PF rechits, and the cluster hits are found in them. The names are HcalNanoAOD's: `ember_cfg.py` does not also write HcalNanoAOD's tables, which would collide. | pushed |
+| `mmarriot:nanoaod-cluster-hits` | PhysicsTools/NanoAOD: `CaloClusterHitsTableProducer`, `PFClusterHitsTableProducer`, `SuperClusterHitsTableProducer`. For any `reco::CaloCluster`, `reco::PFCluster` or `reco::SuperCluster` collection, a hit count on the cluster table, and a table of `detId` and `fraction` (from `hitsAndFractions()`). At 200 pile-up, the layer-cluster hits take 0.006 s per event. | pull request [cms-sw/cmssw#52573](https://github.com/cms-sw/cmssw/pull/52573) |
+| `mmarriot:truthgraph-nano-tables` | PhysicsTools/TruthInfo and SimGeneral/TruthGraphAssociatorProducers: the truth graph tables above (`TruthGraphFlatTableProducer`, `TruthGraphHitFlatTableProducer`, `truthGraphNanoTables_cff`) | pushed, on master: it needs [cms-sw/cmssw#52451](https://github.com/cms-sw/cmssw/pull/52451), merged after CMSSW_20_1_0_pre6 (in pre6, use the all branch). Its pull request follows. |
+| `mmarriot:nanoaod-calo-rechits` | every ECAL (EB, EE, ES) and HCAL (HBHE, HF, HO) rechit with the position of its cell: `RecHitEB`, ..., `RecHitHO` (`detId energy time x y z`; EE and ES not in Phase 2, where those collections are empty). They replace the PF rechits, and the cluster hits are found in them. The names are HcalNanoAOD's: `ember_cfg.py` does not also write HcalNanoAOD's tables, which would collide. | pull request [cms-sw/cmssw#52574](https://github.com/cms-sw/cmssw/pull/52574) |
 | `mmarriot:nanoaod-track-hits` | the valid hits of any `reco::Track` collection of a RECO file (an AOD keeps none: left out, with a note): `n<T>Hits` on the track table `T`, and `<T>Hits` (`detId x y z layer`), for `GeneralTrack`, `GsfTrack`, and the standalone and global muon tracks (`StandaloneMuonTrack`, `GlobalMuonTrack`, written with their hits) | pushed |
 | `mmarriot:nanoaod-vertex-tracks` | `PVTracks`, `SVTracks`: (vertex, track) pairs with the track's weight | pushed |
 | `mmarriot:nanoaod-pfcandidate-links` | on `PFCandidates`: the rows of its track, GSF track, muon (checked against the collection each reference points into) and TICL candidate; `PFCandidateClusters<ECAL, HCAL, HF, HO, PS>`: (candidate, cluster) pairs from the PF blocks | pushed |
@@ -217,7 +218,7 @@ Add them to a CMSSW_20_1_X area with `git cms-merge-topic` ([How-to](how-to.md#g
 | `mmarriot:nanoaod-muon-track-links` | on `Muon`: the row of its standalone track (`standaloneTrackIdx`), checked against the collection the reference points into (`standAloneMuons:UpdatedAtVtx`, or `standAloneMuons` when the update at the vertex failed: then -1) | pushed |
 | `mmarriot:nanoaod-mtd-rechits` | `RecHitBTL`, `RecHitETL`: every MTD rechit with its time, time error, energy (MeV) and position, and its cell (`row`, `column`: an ETL DetId is the sensor's, so an ETL hit is its DetId with its cell) | pushed |
 | `mmarriot:muontools-rechits-chambers` | DPGAnalysis/MuonTools: `DTRecHit`, `CSCRecHit` with global positions; `MuonChamber`, the chambers that hold a rechit or a segment (centre, axes, half sizes), which the rechits and segments find by DetId; `Muon<DT, CSC, GEM>Segments`, each muon's segments | pushed |
-| `mmarriot:nanoaod-reco-tables-all` | all of the above together | pushed |
+| `mmarriot:nanoaod-reco-tables-all-pre6` | all of the above together, on CMSSW_20_1_0_pre6, with cms-sw/cmssw#52451 and #52502 (merged after pre6) | pushed |
 
 For each branch whose producers the release lacks, the configuration's header names the branch and the branch of all
 of them. The table and column names above are those of the branches as pushed (reviewed, with their review fixes), and

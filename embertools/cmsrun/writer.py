@@ -11,7 +11,7 @@ CONFIG = "ember_cfg.py"
 CLUSTER_HITS = {"CaloClusterHitsTableProducer", "PFClusterHitsTableProducer", "SuperClusterHitsTableProducer"}
 
 # The other CMSSW branches (git cms-merge-topic mmarriot:<branch>, or ALL for every one) and their producers.
-ALL = "nanoaod-reco-tables-all"
+ALL = "nanoaod-reco-tables-all-pre6"  # every branch on CMSSW_20_1_0_pre6, with the truth PRs merged since
 CALO_RECHITS = "nanoaod-calo-rechits"
 TRACK_HITS = "nanoaod-track-hits"
 VERTEX_TRACKS = "nanoaod-vertex-tracks"

@@ -278,7 +278,7 @@ def test_the_phase2_configuration_has_what_the_input_and_the_release_have():
 
     text, notes = configuration(s, PHASE2, RELEASE | cmsrun.CLUSTER_HITS)
     branches = [
-        n for n in notes if "or every table at once with git cms-merge-topic mmarriot:nanoaod-reco-tables-all" in n
+        n for n in notes if f"or every table at once with git cms-merge-topic mmarriot:{cmsrun.writer.ALL})" in n
     ]
     assert [n for n in notes if n not in branches] == [
         "truth: the input has no truth graph (truthLogicalGraphProducer)"

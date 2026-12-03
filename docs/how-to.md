@@ -72,21 +72,24 @@ event without pile-up, or 0.7 s per event at 200 pile-up (Run 3 data: 0.24 s). `
 ## Get every table: the CMSSW branches
 
 The release writes most of what the viewer draws. Eleven CMSSW branches add the rest; none is merged yet. Add them to
-a CMSSW area of a recent CMSSW_20_1_X integration build (`scram list -c CMSSW_20_1_X` lists the builds; they expire
-after a few weeks), once. All of them at once:
+a CMSSW_20_1_0_pre6 area, once. All of them at once:
 
 ```bash
-cmsrel CMSSW_20_1_X_<date> && cd CMSSW_20_1_X_<date>/src && cmsenv
-git cms-merge-topic mmarriot:nanoaod-reco-tables-all    # every branch below, merged and tested together
+cmsrel CMSSW_20_1_0_pre6 && cd CMSSW_20_1_0_pre6/src && cmsenv
+git cms-merge-topic mmarriot:nanoaod-reco-tables-all-pre6    # every branch below, merged and tested together
 scram b -j 8
 ```
 
-or only the ones you want, each with its own `git cms-merge-topic mmarriot:<branch>`:
+The all branch also holds the two truth pull requests that were merged after pre6
+([cms-sw/cmssw#52451](https://github.com/cms-sw/cmssw/pull/52451) and
+[#52502](https://github.com/cms-sw/cmssw/pull/52502)), so truth works in pre6. Or add only the one branch you want with
+`git cms-merge-topic mmarriot:<branch>`. Take the all branch for more than one: merged one after the other, they
+leave `PhysicsTools/NanoAOD/test/BuildFile.xml` broken without a conflict to say so.
 
 | branch | what the viewer gains |
 |---|---|
 | `nanoaod-cluster-hits` | the hits of every HGCal layer cluster, PF cluster and supercluster: select a cluster, see its hits |
-| `truthgraph-nano-tables` | truth: the truth graph's particles, vertices and parent → child links, the simulated energy of each particle in each hit, and the reco ↔ truth matches (it contains [cms-sw/cmssw#52451](https://github.com/cms-sw/cmssw/pull/52451)) |
+| `truthgraph-nano-tables` | truth: the truth graph's particles, vertices and parent → child links, the simulated energy of each particle in each hit, and the reco ↔ truth matches. It needs [cms-sw/cmssw#52451](https://github.com/cms-sw/cmssw/pull/52451), which is not in pre6: in pre6, use the all branch |
 | `nanoaod-calo-rechits` | every ECAL and HCAL rechit, not only those particle flow uses |
 | `nanoaod-track-hits` | the hits of the general, GSF and muon tracks (RECO and FEVT files; an AOD keeps none) |
 | `nanoaod-vertex-tracks` | which tracks each primary and secondary vertex is made of |

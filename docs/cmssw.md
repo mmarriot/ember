@@ -43,10 +43,11 @@ events and the settings written in it. `cmsRun FILE.py` runs it again in the sam
 # Phase 2 simulation: era Phase2C22I13M9, geometry ExtendedRun4D104, conditions 201X_mcRun4_realistic_v1
 # Left out (not in the input, or not in this release):
 #   - the hits of clusters: this release has no CaloClusterHitsTableProducer, PFClusterHitsTableProducer,
-#     SuperClusterHitsTableProducer (add them with git cms-merge-topic mmarriot:nanoaod-cluster-hits)
+#     SuperClusterHitsTableProducer (add them with git cms-merge-topic mmarriot:nanoaod-cluster-hits, or every
+#     table at once with git cms-merge-topic mmarriot:nanoaod-reco-tables-all-pre6)
 #   - this release has no TruthGraphFlatTableProducer, TruthGraphHitFlatTableProducer (add them with git
-#     cms-merge-topic mmarriot:truthgraph-nano-tables in a release newer than CMSSW_20_1_0_pre6, or every table
-#     at once with git cms-merge-topic mmarriot:nanoaod-reco-tables-all-pre6)
+#     cms-merge-topic mmarriot:nanoaod-reco-tables-all-pre6, or in a release with cms-sw/cmssw#52451
+#     (CMSSW_20_1_0_pre7 on) with git cms-merge-topic mmarriot:truthgraph-nano-tables)
 import FWCore.ParameterSet.Config as cms
 
 ...
@@ -245,7 +246,8 @@ pile-up, 0.46 MB at 200 pile-up (10k PF candidates) and 0.07 MB in Run 3. At 200
 electrons 10 ms, whose index columns are evaluated by name for each object, `lazyEval`). Warm, a Run 3 job of 10
 events takes 28 s against 27 s.
 
-**With every branch** (`nanoaod-reco-tables-all`, cluster hits and truth included), on the stock ttbar files: the
+**With every branch** (the all branch of the 2026-11-17 build, cluster hits and truth included), on the stock
+ttbar files: the
 bundle is 0.77 MB per event without pile-up and 19.7 MB at 200 pile-up (the RECO file itself: 8.0 and 177 MB). Their
 largest additions at 200 pile-up, in the NanoAOD: the hits of the general tracks (1.15 MB), the MTD rechits (0.58 MB)
 and the PF candidates (0.34 MB). Measured side by side on the same 3 events at 200 pile-up, 4 threads, on a loaded

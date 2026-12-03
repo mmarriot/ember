@@ -27,7 +27,7 @@ and build ([Get every table: the CMSSW branches](how-to.md#get-every-table-the-c
 
 The input holds the truth graph, but your release cannot write it as NanoAOD tables yet. The bundle has no truth. In
 CMSSW_20_1_0_pre6, add every table with `git cms-merge-topic mmarriot:nanoaod-reco-tables-all-pre6` and build (same
-how-to); in a newer release, `mmarriot:truthgraph-nano-tables` alone is enough. If instead it says
+how-to); in a release with cms-sw/cmssw#52451 (CMSSW_20_1_0_pre7 on, or an integration build from 2026-12-02 on), `mmarriot:truthgraph-nano-tables` alone is enough. If instead it says
 `truth: the input has no truth graph`, the file was made without it (see
 [Which files work](how-to.md#which-files-work)).
 

@@ -24,8 +24,8 @@ def truth_tables(w, associators, maps, drop, pat=False):
         return
     if not w.need("TruthGraphFlatTableProducer", "TruthGraphHitFlatTableProducer"):
         w.notes[-1] += (
-            f" (add them with git cms-merge-topic mmarriot:truthgraph-nano-tables in a release newer than "
-            f"CMSSW_20_1_0_pre6, or every table at once with git cms-merge-topic mmarriot:{ALL})"
+            f" (add them with git cms-merge-topic mmarriot:{ALL}, or in a release with cms-sw/cmssw#52451 "
+            f"(CMSSW_20_1_0_pre7 on) with git cms-merge-topic mmarriot:truthgraph-nano-tables)"
         )
         return
     hits = ""

@@ -82,8 +82,9 @@ scram b -j 8
 
 The all branch also holds the two truth pull requests that were merged after pre6
 ([cms-sw/cmssw#52451](https://github.com/cms-sw/cmssw/pull/52451) and
-[#52502](https://github.com/cms-sw/cmssw/pull/52502)), so truth works in pre6. Or add only the branches you want, each
-with its own `git cms-merge-topic mmarriot:<branch>`:
+[#52502](https://github.com/cms-sw/cmssw/pull/52502)), so truth works in pre6. Or add only the one branch you want with
+`git cms-merge-topic mmarriot:<branch>`. Take the all branch for more than one: merged one after the other, they
+leave `PhysicsTools/NanoAOD/test/BuildFile.xml` broken without a conflict to say so.
 
 | branch | what the viewer gains |
 |---|---|
